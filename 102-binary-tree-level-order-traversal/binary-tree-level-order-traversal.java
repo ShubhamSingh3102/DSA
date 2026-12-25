@@ -15,7 +15,7 @@
  */
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
-        if (root == null){
+        if(root == null){
             return new ArrayList<>();
         }
 
@@ -23,11 +23,12 @@ class Solution {
         List<List<Integer>> res = new ArrayList<>();
 
         q.add(root);
-        while (!q.isEmpty()){
+
+        while(!q.isEmpty()){
             int levelSize = q.size();
             ArrayList<Integer> temp = new ArrayList<>();
 
-            while (levelSize --> 0){
+            while(levelSize-- > 0){
                 TreeNode t = q.peek();
                 q.remove();
 
@@ -36,10 +37,12 @@ class Solution {
                 if(t.left != null){
                     q.add(t.left);
                 }
+
                 if(t.right != null){
                     q.add(t.right);
                 }
             }
+
             res.add(temp);
         }
         return res;
