@@ -21,14 +21,13 @@ class Solution {
 
         Queue<TreeNode> q = new LinkedList<>();
         List<List<Integer>> res = new ArrayList<>();
-
         q.add(root);
 
-        while (!q.isEmpty()){
-            int leveLSize = q.size();
+        while(!q.isEmpty()){
+            int levelSize = q.size();
             ArrayList<Integer> temp = new ArrayList<>();
 
-            while (leveLSize --> 0){
+            while(levelSize--> 0){
                 TreeNode t = q.peek();
                 q.remove();
 
@@ -44,7 +43,6 @@ class Solution {
             }
             res.add(temp);
         }
-
         Collections.reverse(res);
         return res;
     }
