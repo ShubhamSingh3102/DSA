@@ -14,23 +14,22 @@
  * }
  */
 class Solution {
-    public boolean isMirror(TreeNode left, TreeNode right){
-        if(left == null && right == null){
+    public boolean mirrorTree(TreeNode root1, TreeNode root2){
+        if(root1 == null && root2 == null){
             return true;
         }
-
-        if(left == null || right == null){
+        if(root1 == null || root2 == null){
             return false;
         }
 
-        if(left.val != right.val){
+        if(root1.val != root2.val){
             return false;
         }
 
-        boolean leftSide = isMirror(left.left,right.right);
-        boolean rightSide = isMirror(left.right,right.left);
+        boolean r = mirrorTree(root1.left, root2.right);
+        boolean t = mirrorTree(root1.right, root2.left);
 
-        if (leftSide == true && rightSide == true){
+        if(r && t){
             return true;
         }
         return false;
@@ -39,6 +38,19 @@ class Solution {
         if(root == null){
             return true;
         }
-        return isMirror(root.left,root.right);
+        if(root.left == null && root.right == null){
+            return true;
+        }
+        if(root.left == null || root.right == null){
+            return false;
+        }
+
+        boolean left = mirrorTree(root.left, root.right);
+        boolean right = mirrorTree(root.right, root.left);
+
+        if(left && right){
+            return true;
+        }
+        return false;
     }
 }
