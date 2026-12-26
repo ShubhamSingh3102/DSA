@@ -14,80 +14,32 @@
  * }
  */
 class Solution {
-    public TreeNode getSmall(){
-
-        if(asc.empty()){
-            return null;
+    // Inorder of BST is always Sorted
+    public void Inorder(TreeNode root,ArrayList<Integer> ans){
+        if(root == null){
+            return;
         }
-
-        TreeNode small = asc.pop();
-
-        TreeNode rightChild = small.right;
-
-        while(rightChild != null){
-            asc.push(rightChild);
-            rightChild = rightChild.left;
-        }
-
-        return small;
+        Inorder(root.left,ans);
+        ans.add(root.val);
+        Inorder(root.right,ans);
     }
-
-    public TreeNode getBig(){
-
-        if(desc.empty()){
-            return null;
-        }
-
-        TreeNode big = desc.pop();
-
-        TreeNode leftChild = big.left;
-
-        while(leftChild != null){
-            desc.push(leftChild);
-            leftChild = leftChild.right;
-        }
-
-        return big;
-    }
-    Stack<TreeNode> asc = new Stack<>();
-    Stack<TreeNode> desc = new Stack<>();
     public boolean findTarget(TreeNode root, int k) {
         if(root == null){
             return false;
         }
 
-        TreeNode t = root;
+        ArrayList<Integer> ans = new ArrayList<>();
+        Inorder(root,ans);
+        int i = 0;
+        int j = ans.size() - 1;
 
-        // Push all left nodes
-        while(t != null){
-            asc.push(t);
-            t = t.left;
-        }
-
-        t = root;
-
-        // Push all right nodes
-        while(t != null){
-            desc.push(t);
-            t = t.right;
-        }
-
-        TreeNode i = getSmall();
-        TreeNode j = getBig();
-
-        while(i != null && j != null && i != j && i.val < j.val){
-
-            int sum = i.val + j.val;
-
-            if(sum == k){
+        while(i < j){
+            if(ans.get(i) + ans.get(j) == k){
                 return true;
-            }
-
-            if(sum > k){
-                j = getBig();
-            }
-            else{
-                i = getSmall();
+            }else if(ans.get(i) + ans.get(j) > k){
+                j--;
+            }else{
+                i++;
             }
         }
         return false;
