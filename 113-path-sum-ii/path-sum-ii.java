@@ -14,47 +14,37 @@
  * }
  */
 class Solution {
-    static List<List<Integer>> res = new ArrayList<>();
-    static List<Integer> diary = new ArrayList<>();
-
-    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
-        res.clear();
-        diary.clear();
-
-        if (root == null) {
-            return new ArrayList<>();
-        }
-
-        helper(root, 0, targetSum, diary);
-
-        return res;
-    }
-
-    public static void helper(TreeNode root, int sum, int targetSum, List<Integer> diary) {
-
-        if (root == null) {
+    public void findPath(TreeNode root,int targetSum,ArrayList<Integer> ans,List<List<Integer>> res){
+        if(root == null){
             return;
         }
 
+        int sum = 0;
         sum += root.val;
-        diary.add(root.val);
+        ans.add(root.val);
 
-        // leaf
-        if (root.left == null && root.right == null) {
-
-            if (sum == targetSum) {
-                res.add(new ArrayList<>(diary));
-            }
-
-            diary.remove(diary.size() - 1);
-            return;
+        if(root.left == null && root.right == null && sum == targetSum){
+            res.add(new ArrayList<>(ans));
         }
 
-        // non-leaf
-        helper(root.left, sum, targetSum, diary);
-        helper(root.right, sum, targetSum, diary);
+        if(root.left != null){
+            findPath(root.left, targetSum - sum, ans,res);
+        }
+        if(root.right != null){
+            findPath(root.right, targetSum - sum, ans,res);
+        }
+        // backtrack
+        ans.remove(ans.size() - 1);
+    }
+    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
+        List<List<Integer>> res = new ArrayList<>();
 
-        // BACKTRACK
-        diary.remove(diary.size() - 1);
+        if(root == null){
+            return res;
+        }
+        ArrayList<Integer> ans = new ArrayList<>();
+
+        findPath(root,targetSum,ans,res);
+        return res;
     }
 }
