@@ -13,13 +13,14 @@ class Solution {
         if(root == null){
             return 0;
         }
+        
+        int left = countNodes(root.left, p , q);
+        int right = countNodes(root.right, p, q);
+
         int self = 0;
         if(root == p || root == q){
             self = 1;
         }
-        
-        int left = countNodes(root.left, p , q);
-        int right = countNodes(root.right, p, q);
 
         int total = self + left + right;
 
