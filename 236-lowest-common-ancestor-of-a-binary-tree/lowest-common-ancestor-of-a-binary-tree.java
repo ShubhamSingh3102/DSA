@@ -8,22 +8,33 @@
  * }
  */
 class Solution {
+    static TreeNode ans = null;
+    public int countNodes(TreeNode root, TreeNode p, TreeNode q){
+        if(root == null){
+            return 0;
+        }
+        int self = 0;
+        if(root == p || root == q){
+            self = 1;
+        }
+        
+        int left = countNodes(root.left, p , q);
+        int right = countNodes(root.right, p, q);
+
+        int total = self + left + right;
+
+        if(total == 2 && ans == null){
+            ans = root;
+        }
+        return total;
+    }
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        if (root == null || root == p || root == q) {
+        if(root == null || p == null || q == null){
             return root;
         }
-
-        TreeNode left = lowestCommonAncestor(root.left, p, q);
-        TreeNode right = lowestCommonAncestor(root.right, p, q);
-
-        if (left == null) {
-            return right;
-        }
-
-        if (right == null) {
-            return left;
-        }
-
-        return root;
+        // reset for very node
+        ans = null;
+        countNodes(root, p, q);
+        return ans;
     }
 }
