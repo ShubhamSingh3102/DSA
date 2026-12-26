@@ -45,12 +45,6 @@ class Solution {
             return false;
         }
 
-        boolean left = mirrorTree(root.left, root.right);
-        boolean right = mirrorTree(root.right, root.left);
-
-        if(left && right){
-            return true;
-        }
-        return false;
+        return mirrorTree(root.left, root.right);
     }
 }
