@@ -35,6 +35,7 @@ class Solution {
         if(root == null){
             return 0;
         }
+        
         int sum = 0;
         helper(root, sum);
         return res;
