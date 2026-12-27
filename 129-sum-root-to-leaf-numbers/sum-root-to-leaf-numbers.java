@@ -14,35 +14,29 @@
  * }
  */
 class Solution {
-    static int res = 0;
-
-    public int sumNumbers(TreeNode root) {
-        
-        res = 0;
-
-        if(root == null){
-            return 0;
-        }
-
-        helper(root,0);
-
-        return res;
-    }
-
-    public static void helper(TreeNode root,int sum){
+    int res = 0;
+    public void helper(TreeNode root, int sum){
         if(root == null){
             return;
         }
 
         sum = sum * 10 + root.val;
 
-        // leaf
         if(root.left == null && root.right == null){
             res += sum;
             return;
         }
 
-        helper(root.left,sum);
-        helper(root.right,sum);
+        helper(root.left, sum);
+        helper(root.right, sum);
+
+    }
+    public int sumNumbers(TreeNode root) {
+        if(root == null){
+            return 0;
+        }
+        int sum = 0;
+        helper(root, sum);
+        return res;
     }
 }
