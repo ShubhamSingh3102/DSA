@@ -14,36 +14,27 @@
  * }
  */
 class Solution {
-    static TreeNode prev = null;
-    static boolean ans = true;  // maan lo validate h
-    public static void inOrder(TreeNode root){
-        if (root == null){
+    ArrayList<Integer> arr = new ArrayList<>();
+    boolean isSorted = true;
+    public void InOrder(TreeNode root){
+        if(root == null){
             return;
         }
-
-        inOrder(root.left);
-        // work
-        if (prev == null){
-            prev = root;
-        } else {
-            if (root.val <= prev.val){
-                ans = false;
-            }
-            prev = root;
-        }
-
-        inOrder(root.right);
-
+        InOrder(root.left);
+        arr.add(root.val);
+        InOrder(root.right);
     }
     public boolean isValidBST(TreeNode root) {
-        if (root == null){
+        if(root == null){
             return true;
         }
-
-        prev = null;
-        ans = true;
-
-        inOrder(root);
-        return ans;
+        InOrder(root);
+        for(int i = 1; i < arr.size(); i++){
+            if(arr.get(i) <= arr.get(i-1)){
+                isSorted = false;
+                break;
+            }
+        }
+        return isSorted;
     }
 }
